@@ -1,0 +1,316 @@
+/* =========================================
+   ADVANCED RESUME CSS
+   File: resume.css
+   ========================================= */
+
+:root {
+  --bg: #0b1220;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-2: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.12);
+
+  --text: #e5e7eb;
+  --muted: rgba(229, 231, 235, 0.72);
+
+  --primary: #60a5fa;
+  --primary-2: #a78bfa;
+  --accent: #34d399;
+
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --radius: 22px;
+
+  --max: 1050px;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: radial-gradient(circle at top left, #1e293b, #0b1220 55%, #070b14);
+  color: var(--text);
+  line-height: 1.7;
+  padding: 28px 14px;
+}
+
+/* Main container */
+body > header,
+body > main,
+body > footer {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADER (Modern + Gradient)
+   ========================================= */
+
+header {
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(167, 139, 250, 0.14));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Decorative glow */
+header::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(circle at top right, rgba(52, 211, 153, 0.18), transparent 55%);
+  pointer-events: none;
+}
+
+header table {
+  width: 100%;
+  border-collapse: collapse;
+  position: relative;
+  z-index: 1;
+}
+
+header td {
+  vertical-align: top;
+  padding: 10px;
+}
+
+header h1 {
+  font-size: 2.3rem;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+header p {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* Links */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Profile Photo */
+figure {
+  text-align: center;
+}
+
+img {
+  width: 165px;
+  height: 185px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+  object-fit: cover;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+img:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+}
+
+figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* hr */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+/* =========================================
+   MAIN LAYOUT (2 Columns)
+   ========================================= */
+
+main {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 18px;
+}
+
+/* Section card */
+section {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 24px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.25s ease;
+}
+
+section:hover {
+  transform: translateY(-4px);
+}
+
+/* Section title */
+section h2 {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+}
+
+/* Sub headings */
+article h3 {
+  font-size: 1.05rem;
+  font-weight: 850;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+/* Paragraphs */
+section p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Lists */
+ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+li {
+  margin-bottom: 7px;
+  color: rgba(229, 231, 235, 0.8);
+}
+
+/* =========================================
+   PROJECTS LOOK LIKE CARDS
+   ========================================= */
+
+section:nth-of-type(4) article {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 16px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+
+section:nth-of-type(4) article:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   SKILLS AS BADGES
+   ========================================= */
+
+section:nth-of-type(3) ul {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+section:nth-of-type(3) li {
+  background: rgba(96, 165, 250, 0.15);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 750;
+  color: #eaf2ff;
+}
+
+/* =========================================
+   TABLE (Personal Details)
+   ========================================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+  margin-top: 12px;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+th {
+  width: 35%;
+  background: rgba(96, 165, 250, 0.12);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+td {
+  color: rgba(229, 231, 235, 0.85);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+  margin-top: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+  color: var(--muted);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  header table,
+  header tr,
+  header td {
+    display: block;
+    width: 100%;
+  }
+
+  header td {
+    padding: 10px 0;
+  }
+
+  img {
+    width: 160px;
+    height: 180px;
+  }
+}
